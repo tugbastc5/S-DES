@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Security Projesi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app-container">
+    <div id="top-bar">
+        <div class="app-title">S-DES </div>
+        <select id="mode" class="diag-input" onchange="toggleIV()">
+                    <option value="ECB">ECB (Temel)</option>
+                    <option value="CBC">CBC (Zincirleme)</option>
+        </select>
+                
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="switchTab('analyzer')">ANALİZ</button>
+            <button class="tab-btn" onclick="switchTab('attacker')">SALDIRI MODU</button>
+        </div>
+    </div>
+
+    <div id="workspace">
+        <div id="diagram-sidebar">
+          
+            
+            <div class="inputs-group">
+                
+                <h3>Plaintext:</h3>
+                 <select id="input-type" class="diag-input" onchange="updatePlaceholder()">
+                    <option value="bin">İkilik (Binary)</option>
+                    <option value="dec">Onluk (Decimal)</option>
+                    <option value="ascii">ASCII Metin</option>
+                </select> 
+                <input type="text" id="text" class="diag-input plain-border"  placeholder="8-bit Veri" maxlength="8" >
+          
+                <h3>Secret Key:</h3>
+                <input type="text" id="key" class="diag-input key-border" placeholder="10-bit Anahtar" maxlength="10">
+                <input type="text" id="iv" class="diag-input" placeholder="8-bit IV" maxlength="8" value="00000000" style="display:none; border-color:var(--amber);">
+
+                <div class="inputs-group">
+                <div style="display: flex; gap: 10px;">
+                <button class="run-full-btn" onclick="startProcess('encrypt')" style="border-color: var(--cyan); color: var(--cyan);"> ŞİFRELE </button>
+                <button class="run-full-btn" onclick="startProcess('decrypt')" style="border-color: var(--amber); color: var(--amber);">  ŞİFRE ÇÖZ   </button>
+                </div>
+                </div>
+           </div>
+
+            <div class="diagram-flow">
+                <div class="sidebar-header">S-DES TABLOSU</div>
+                <div class="diag-block green">PLAINTEXT</div>
+                <div class="arrow">↓</div>
+                <div class="diag-block cyan">IP</div>
+                <div class="arrow">↓</div>
+                <div class="diag-split">
+                    <div class="diag-block round">ROUND 1</div>
+                    <div class="arrow-horiz amber">←</div> 
+                    <div class="diag-block amber">K1</div>
+                </div>
+                <div class="arrow">↓</div>
+                <div class="diag-block cyan">SW</div>
+                <div class="arrow">↓</div>
+                <div class="diag-split">
+                    <div class="diag-block round">ROUND 2</div>
+                    <div class="arrow-horiz amber">←</div> 
+                    <div class="diag-block amber">K2</div>
+                </div>
+                <div class="arrow">↓</div>
+                <div class="diag-block cyan">IP⁻¹</div>
+                <div class="arrow">↓</div>
+                <div class="diag-block green">CIPHERTEXT</div>
+            </div>
+        </div>
+
+        <div id="main-content">
+            <div id="tab-analyzer" class="tab-content active">
+                <div id="display-area">
+                    <h2>SONUÇ:(CIPHERTEXT) <span id="result">-</span></h2>
+                    <div id="step-display">
+                        <div class="welcome-card"><h3>Analiz Modu</h3></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-attacker" class="tab-content">
+                <div class="attack-header">
+                    <h2 style="color:var(--purple)"> Brute Force Saldırı Paneli</h2>
+                </div>
+                <div class="inputs-group" style="border-color:var(--purple); flex-direction: column;">
+                        
+                    <label style="color:var(--purple)">Plaıntext (8 BIT):</label>
+                    <input type="text" id="bf-plain" class="diag-input" placeholder="8-bit giriş">
+                    <label style="color:var(--purple)">CIPHERTEXT (8 BIT):</label>
+                    <input type="text" id="bf-cipher" class="diag-input" placeholder="8-bit giriş">
+                    <button class="run-full-btn" style="border-color:var(--purple); color:var(--purple);" onclick="bruteForce()">Tüm Olası Anahtarları Bul.</button>
+                </div>
+                <div id="bf-result-area" class="step-card" style="border-color:var(--purple); margin-top:20px; display:none;">
+                    <div id="bf-result-text" style="color:var(--purple); font-family:monospace;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="bottom-nav">
+        <button class="nav-btn prev" onclick="prevStep()">← GERİ</button>
+        <div class="step-counter" id="step-counter">00 / 00</div>
+        <button class="nav-btn next" onclick="nextStep()">İLERİ →</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
